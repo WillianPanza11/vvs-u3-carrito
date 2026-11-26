@@ -1,0 +1,86 @@
+
+> vvs-u3-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v4.1.12 C:/Users/Willian/Documents/Universidad/Sexto ciclo/programacion/vvs-u3-pruebasTDD
+
+ × tests/carrito.test.js > RF-01: agregar productos > CP-01: agrega un producto con id, nombre, precio y cantidad 7ms
+   → carrito.agregarProducto is not a function
+ × tests/carrito.test.js > RF-01: agregar productos > CP-04: agregar un ID repetido suma la cantidad (D-01) 1ms
+   → carrito.agregarProducto is not a function
+ × tests/carrito.test.js > RF-02: subtotal > CP-02: un carrito vacío tiene subtotal 0 0ms
+   → carrito.subtotal is not a function
+ × tests/carrito.test.js > RF-02: subtotal > CP-03: suma precio x cantidad de todos los productos 0ms
+   → carrito.agregarProducto is not a function
+ × tests/carrito.test.js > RF-02: subtotal > CP-05: devuelve el subtotal con dos decimales (D-05) 0ms
+   → carrito.agregarProducto is not a function
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-01: agregar productos > CP-01: agrega un producto con id, nombre, precio y cantidad
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:12:17
+     10| describe("RF-01: agregar productos", () => {
+     11|     test("CP-01: agrega un producto con id, nombre, precio y cantidad"…
+     12|         carrito.agregarProducto({ id: "P1", nombre: "Mouse", precio: 1…
+       |                 ^
+     13|
+     14|         expect(carrito.obtenerProductos()).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-01: agregar productos > CP-04: agregar un ID repetido suma la cantidad (D-01)
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:20:17
+     18|
+     19|     test("CP-04: agregar un ID repetido suma la cantidad (D-01)", () =…
+     20|         carrito.agregarProducto({ id: "P1", nombre: "Mouse", precio: 1…
+       |                 ^
+     21|         carrito.agregarProducto({ id: "P1", nombre: "Mouse", precio: 1…
+     22|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-02: subtotal > CP-02: un carrito vacío tiene subtotal 0
+TypeError: carrito.subtotal is not a function
+ ❯ tests/carrito.test.js:31:24
+     29| describe("RF-02: subtotal", () => {
+     30|     test("CP-02: un carrito vacío tiene subtotal 0", () => {
+     31|         expect(carrito.subtotal()).toBe(0);
+       |                        ^
+     32|     });
+     33|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-02: subtotal > CP-03: suma precio x cantidad de todos los productos
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:35:17
+     33|
+     34|     test("CP-03: suma precio x cantidad de todos los productos", () =>…
+     35|         carrito.agregarProducto({ id: "P1", nombre: "Mouse", precio: 1…
+       |                 ^
+     36|         carrito.agregarProducto({ id: "P2", nombre: "Cable", precio: 4…
+     37|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-02: subtotal > CP-05: devuelve el subtotal con dos decimales (D-05)
+TypeError: carrito.agregarProducto is not a function
+ ❯ tests/carrito.test.js:42:17
+     40|
+     41|     test("CP-05: devuelve el subtotal con dos decimales (D-05)", () =>…
+     42|         carrito.agregarProducto({ id: "P1", nombre: "Lápiz", precio: 0…
+       |                 ^
+     43|
+     44|         expect(carrito.subtotal()).toBe(0.3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  16:42:13
+   Duration  314ms (transform 38ms, setup 0ms, import 61ms, tests 11ms, environment 0ms)
+
