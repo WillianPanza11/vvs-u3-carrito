@@ -10,6 +10,7 @@ function importeLinea(producto) {
 
 export class Carrito {
     #productos = [];
+    #descuento = 0;
 
     agregarProducto(producto) {
         const existente = this.#buscarProducto(producto.id);
@@ -27,6 +28,17 @@ export class Carrito {
     subtotal() {
         const suma = this.#productos.reduce((s, p) => s + importeLinea(p), 0);
         return redondear(suma);
+    }
+
+    aplicarDescuento(porcentaje) {
+        if (porcentaje < 0 || porcentaje > 100) {
+            throw new RangeError("El descuento debe estar entre 0 y 100");
+        }
+        this.#descuento = porcentaje;
+    }
+
+    total() {
+        return redondear(this.subtotal() * (1 - this.#descuento / 100));
     }
 
     #buscarProducto(id) {
