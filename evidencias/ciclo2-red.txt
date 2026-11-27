@@ -1,0 +1,123 @@
+
+> vvs-u3-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v4.1.12 C:/Users/Willian/Documents/Universidad/Sexto ciclo/programacion/vvs-u3-pruebasTDD
+
+ ✓ tests/carrito.test.js > RF-01: agregar productos > CP-01: agrega un producto con id, nombre, precio y cantidad 6ms
+ ✓ tests/carrito.test.js > RF-01: agregar productos > CP-04: agregar un ID repetido suma la cantidad (D-01) 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-02: un carrito vacío tiene subtotal 0 0ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-03: suma precio x cantidad de todos los productos 0ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-05: devuelve el subtotal con dos decimales (D-05) 0ms
+ × tests/carrito.test.js > RF-03: descuento y total > CP-06: aplica un descuento del 10 % al total 7ms
+   → carrito.aplicarDescuento is not a function
+ × tests/carrito.test.js > RF-03: descuento y total > CP-07: sin descuento, el total es igual al subtotal 1ms
+   → carrito.total is not a function
+ × tests/carrito.test.js > RF-03: descuento y total > CP-08: límite inferior, descuento 0 % 0ms
+   → carrito.aplicarDescuento is not a function
+ × tests/carrito.test.js > RF-03: descuento y total > CP-09: límite superior, descuento 100 % deja el total en 0 1ms
+   → carrito.aplicarDescuento is not a function
+ × tests/carrito.test.js > RF-03: descuento y total > CP-10: rechaza un descuento menor que 0 7ms
+   → expected error to be instance of RangeError
+ × tests/carrito.test.js > RF-03: descuento y total > CP-11: rechaza un descuento mayor que 100 1ms
+   → expected error to be instance of RangeError
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-03: descuento y total > CP-06: aplica un descuento del 10 % al total
+TypeError: carrito.aplicarDescuento is not a function
+ ❯ tests/carrito.test.js:55:17
+     53|
+     54|     test("CP-06: aplica un descuento del 10 % al total", () => {
+     55|         carrito.aplicarDescuento(10);
+       |                 ^
+     56|
+     57|         expect(carrito.total()).toBe(90);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-03: descuento y total > CP-07: sin descuento, el total es igual al subtotal
+TypeError: carrito.total is not a function
+ ❯ tests/carrito.test.js:63:24
+     61|         carrito.agregarProducto({ id: "P2", nombre: "Cable", precio: 4…
+     62|
+     63|         expect(carrito.total()).toBe(112.75);
+       |                        ^
+     64|     });
+     65|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-03: descuento y total > CP-08: límite inferior, descuento 0 %
+TypeError: carrito.aplicarDescuento is not a function
+ ❯ tests/carrito.test.js:67:17
+     65|
+     66|     test("CP-08: límite inferior, descuento 0 %", () => {
+     67|         carrito.aplicarDescuento(0);
+       |                 ^
+     68|
+     69|         expect(carrito.total()).toBe(100);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-03: descuento y total > CP-09: límite superior, descuento 100 % deja el total en 0
+TypeError: carrito.aplicarDescuento is not a function
+ ❯ tests/carrito.test.js:73:17
+     71|
+     72|     test("CP-09: límite superior, descuento 100 % deja el total en 0",…
+     73|         carrito.aplicarDescuento(100);
+       |                 ^
+     74|
+     75|         expect(carrito.total()).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-03: descuento y total > CP-10: rechaza un descuento menor que 0
+AssertionError: expected error to be instance of RangeError
+
+- Expected:
+[Function RangeError]
+
++ Received:
+TypeError {
+  "message": "carrito.aplicarDescuento is not a function",
+}
+
+ ❯ tests/carrito.test.js:79:52
+     77|
+     78|     test("CP-10: rechaza un descuento menor que 0", () => {
+     79|         expect(() => carrito.aplicarDescuento(-1)).toThrow(RangeError);
+       |                                                    ^
+     80|         expect(() => carrito.aplicarDescuento(-1)).toThrow(/descuento/…
+     81|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/carrito.test.js > RF-03: descuento y total > CP-11: rechaza un descuento mayor que 100
+AssertionError: expected error to be instance of RangeError
+
+- Expected:
+[Function RangeError]
+
++ Received:
+TypeError {
+  "message": "carrito.aplicarDescuento is not a function",
+}
+
+ ❯ tests/carrito.test.js:84:56
+     82|
+     83|     test("CP-11: rechaza un descuento mayor que 100", () => {
+     84|         expect(() => carrito.aplicarDescuento(100.01)).toThrow(RangeEr…
+       |                                                        ^
+     85|         expect(() => carrito.aplicarDescuento(100.01)).toThrow(/descue…
+     86|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 5 passed (11)
+   Start at  16:41:48
+   Duration  561ms (transform 57ms, setup 0ms, import 103ms, tests 26ms, environment 0ms)
+
