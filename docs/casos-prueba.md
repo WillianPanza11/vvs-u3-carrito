@@ -59,6 +59,9 @@ Tipo: **N** = normal · **B** = borde · **I** = inválido.
 | CP-22 | RF-05 | I | Agregar con `precio: "15"` o `precio: NaN` | `TypeError` con mensaje sobre el precio | Fase C |
 | CP-23 | RF-05 | I | Agregar con `nombre: ""` o sin `id` | `TypeError` con mensaje sobre el campo | Fase C |
 | CP-24 | RF-05 | I | Descuento `"10"` | `TypeError` con mensaje sobre el descuento | Fase C |
+| CP-25 | RF-05 | I | Agregar un producto válido y luego uno con `cantidad: -5` | Error, y el carrito conserva solo el producto válido | Fase C |
+| CP-26 | RF-05 | I | Agregar con `cantidad: "2"` | `TypeError` con mensaje sobre la cantidad | Fase C (cobertura) |
+| CP-27 | RF-04, RF-05 | I | Actualizar P1 a `"5"` y a `1.5` | `TypeError` y `RangeError`, respectivamente | Fase C (cobertura) |
 
 ## 4. Cobertura por requisito
 
@@ -67,7 +70,7 @@ Tipo: **N** = normal · **B** = borde · **I** = inválido.
 | RF-01 | CP-01, CP-04 | — | — (sus validaciones están en RF-05) |
 | RF-02 | CP-03, CP-07 | CP-02, CP-05 | — |
 | RF-03 | CP-06 | CP-08, CP-09 | CP-10, CP-11 |
-| RF-04 | CP-12, CP-13 | CP-14 | CP-15, CP-16 |
-| RF-05 | — | CP-18 | CP-17, CP-19 a CP-24 |
+| RF-04 | CP-12, CP-13 | CP-14 | CP-15, CP-16, CP-27 |
+| RF-05 | — | CP-18 | CP-17, CP-19 a CP-27 |
 
-Los ciclos 1, 2 y 3 de la Fase B construyen la funcionalidad principal. Los casos marcados «Fase C» amplían los casos negativos, como pide esa fase.
+Los ciclos 1, 2 y 3 de la Fase B construyen la funcionalidad principal. Los casos marcados «Fase C» amplían los casos negativos, como pide esa fase. CP-26 y CP-27 se añadieron después de que el reporte de cobertura señalara dos ramas sin probar.
