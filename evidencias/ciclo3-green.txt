@@ -1,0 +1,113 @@
+
+> vvs-u3-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v4.1.12 C:/Users/Willian/Documents/Universidad/Sexto ciclo/programacion/vvs-u3-pruebasTDD
+
+ ✓ tests/carrito.test.js > RF-01: agregar productos > CP-01: agrega un producto con id, nombre, precio y cantidad 5ms
+ ✓ tests/carrito.test.js > RF-01: agregar productos > CP-04: agregar un ID repetido suma la cantidad (D-01) 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-02: un carrito vacío tiene subtotal 0 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-03: suma precio x cantidad de todos los productos 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-05: devuelve el subtotal con dos decimales (D-05) 1ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-06: aplica un descuento del 10 % al total 1ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-07: sin descuento, el total es igual al subtotal 0ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-08: límite inferior, descuento 0 % 1ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-09: límite superior, descuento 100 % deja el total en 0 0ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-10: rechaza un descuento menor que 0 2ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-11: rechaza un descuento mayor que 100 1ms
+ × tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-12: actualiza la cantidad y recalcula el subtotal 12ms
+   → carrito.actualizarCantidad is not a function
+ × tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-13: elimina un producto y conserva los demás 2ms
+   → carrito.eliminarProducto is not a function
+ × tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-14: eliminar el único producto deja el carrito vacío 1ms
+   → carrito.eliminarProducto is not a function
+ × tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-15: rechaza actualizar la cantidad a 0 (D-04) 4ms
+   → expected error to be instance of RangeError
+ × tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-16: rechaza actualizar o eliminar un ID inexistente 2ms
+   → expected [Function] to throw error matching /no existe/ but got 'carrito.actualizarCantidad is not a f…'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-12: actualiza la cantidad y recalcula el subtotal
+TypeError: carrito.actualizarCantidad is not a function
+ ❯ tests/carrito.test.js:95:17
+     93|
+     94|     test("CP-12: actualiza la cantidad y recalcula el subtotal", () =>…
+     95|         carrito.actualizarCantidad("P1", 5);
+       |                 ^
+     96|
+     97|         expect(carrito.obtenerProductos()[0].cantidad).toBe(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-13: elimina un producto y conserva los demás
+TypeError: carrito.eliminarProducto is not a function
+ ❯ tests/carrito.test.js:104:17
+    102|         carrito.agregarProducto({ id: "P2", nombre: "Cable", precio: 4…
+    103|
+    104|         carrito.eliminarProducto("P1");
+       |                 ^
+    105|
+    106|         expect(carrito.obtenerProductos().map((p) => p.id)).toEqual(["…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-14: eliminar el único producto deja el carrito vacío
+TypeError: carrito.eliminarProducto is not a function
+ ❯ tests/carrito.test.js:110:17
+    108|
+    109|     test("CP-14: eliminar el único producto deja el carrito vacío", ()…
+    110|         carrito.eliminarProducto("P1");
+       |                 ^
+    111|
+    112|         expect(carrito.obtenerProductos()).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-15: rechaza actualizar la cantidad a 0 (D-04)
+AssertionError: expected error to be instance of RangeError
+
+- Expected:
+[Function RangeError]
+
++ Received:
+TypeError {
+  "message": "carrito.actualizarCantidad is not a function",
+}
+
+ ❯ tests/carrito.test.js:117:59
+    115|
+    116|     test("CP-15: rechaza actualizar la cantidad a 0 (D-04)", () => {
+    117|         expect(() => carrito.actualizarCantidad("P1", 0)).toThrow(Rang…
+       |                                                           ^
+    118|         expect(() => carrito.actualizarCantidad("P1", 0)).toThrow(/can…
+    119|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-16: rechaza actualizar o eliminar un ID inexistente
+AssertionError: expected [Function] to throw error matching /no existe/ but got 'carrito.actualizarCantidad is not a f…'
+
+- Expected:
+/no existe/
+
++ Received:
+"carrito.actualizarCantidad is not a function"
+
+ ❯ tests/carrito.test.js:122:59
+    120|
+    121|     test("CP-16: rechaza actualizar o eliminar un ID inexistente", () …
+    122|         expect(() => carrito.actualizarCantidad("X9", 1)).toThrow(/no …
+       |                                                           ^
+    123|         expect(() => carrito.eliminarProducto("X9")).toThrow(/no exist…
+    124|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 11 passed (16)
+   Start at  10:22:46
+   Duration  755ms (transform 57ms, setup 0ms, import 169ms, tests 37ms, environment 0ms)
+
