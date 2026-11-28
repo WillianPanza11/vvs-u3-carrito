@@ -123,3 +123,59 @@ describe("RF-04: actualizar cantidades y eliminar productos", () => {
         expect(() => carrito.eliminarProducto("X9")).toThrow(/no existe/);
     });
 });
+
+
+describe("RF-05: rechazo de datos inválidos con errores claros", () => {
+    const valido = { id: "P1", nombre: "Mouse", precio: 15.5, cantidad: 2 };
+
+    test("CP-17: rechaza un precio negativo", () => {
+        const producto = { ...valido, precio: -0.01 };
+
+        expect(() => carrito.agregarProducto(producto)).toThrow(RangeError);
+        expect(() => carrito.agregarProducto(producto)).toThrow(/precio/);
+    });
+
+    test("CP-18: acepta un precio igual a 0 (D-03)", () => {
+        carrito.agregarProducto({ ...valido, precio: 0 });
+
+        expect(carrito.subtotal()).toBe(0);
+    });
+
+    test.each([
+        ["CP-19", 0],
+        ["CP-20", -1],
+        ["CP-21", 1.5],
+    ])("%s: rechaza agregar con cantidad %s", (_id, cantidad) => {
+        const producto = { ...valido, cantidad };
+
+        expect(() => carrito.agregarProducto(producto)).toThrow(RangeError);
+        expect(() => carrito.agregarProducto(producto)).toThrow(/cantidad/);
+    });
+
+    test.each([
+        ["texto", "15"],
+        ["NaN", NaN],
+    ])("CP-22: rechaza un precio de tipo %s", (_tipo, precio) => {
+        const producto = { ...valido, precio };
+
+        expect(() => carrito.agregarProducto(producto)).toThrow(TypeError);
+        expect(() => carrito.agregarProducto(producto)).toThrow(/precio/);
+    });
+
+    test("CP-23: rechaza un nombre vacío o un producto sin id", () => {
+        expect(() => carrito.agregarProducto({ ...valido, nombre: "" })).toThrow(/nombre/);
+        expect(() => carrito.agregarProducto({ ...valido, id: undefined })).toThrow(/id/);
+    });
+
+    test("CP-24: rechaza un descuento que no es número", () => {
+        expect(() => carrito.aplicarDescuento("10")).toThrow(TypeError);
+        expect(() => carrito.aplicarDescuento("10")).toThrow(/descuento/);
+    });
+
+    test("CP-25: un producto rechazado no modifica el carrito", () => {
+        carrito.agregarProducto(valido);
+
+        expect(() => carrito.agregarProducto({ ...valido, cantidad: -5 })).toThrow(RangeError);
+        expect(carrito.obtenerProductos()).toEqual([valido]);
+    });
+});

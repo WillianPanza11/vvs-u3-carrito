@@ -1,0 +1,126 @@
+
+> vvs-u3-carrito@1.0.0 coverage
+> vitest run --coverage
+
+
+ RUN  v4.1.12 C:/Users/Willian/Documents/Universidad/Sexto ciclo/programacion/vvs-u3-pruebasTDD
+      Coverage enabled with v8
+
+ ❯ tests/carrito.test.js (26 tests | 9 failed) 26ms
+     ✓ CP-01: agrega un producto con id, nombre, precio y cantidad 4ms
+     ✓ CP-04: agregar un ID repetido suma la cantidad (D-01) 0ms
+     ✓ CP-02: un carrito vacío tiene subtotal 0 0ms
+     ✓ CP-03: suma precio x cantidad de todos los productos 0ms
+     ✓ CP-05: devuelve el subtotal con dos decimales (D-05) 0ms
+     ✓ CP-06: aplica un descuento del 10 % al total 0ms
+     ✓ CP-07: sin descuento, el total es igual al subtotal 0ms
+     ✓ CP-08: límite inferior, descuento 0 % 0ms
+     ✓ CP-09: límite superior, descuento 100 % deja el total en 0 0ms
+     ✓ CP-10: rechaza un descuento menor que 0 1ms
+     ✓ CP-11: rechaza un descuento mayor que 100 0ms
+     ✓ CP-12: actualiza la cantidad y recalcula el subtotal 0ms
+     ✓ CP-13: elimina un producto y conserva los demás 0ms
+     ✓ CP-14: eliminar el único producto deja el carrito vacío 0ms
+     ✓ CP-15: rechaza actualizar la cantidad a 0 (D-04) 0ms
+     ✓ CP-16: rechaza actualizar o eliminar un ID inexistente 0ms
+     × CP-17: rechaza un precio negativo 8ms
+     ✓ CP-18: acepta un precio igual a 0 (D-03) 0ms
+     × CP-19: rechaza agregar con cantidad 0 0ms
+     × CP-20: rechaza agregar con cantidad -1 0ms
+     × CP-21: rechaza agregar con cantidad 1.5 0ms
+     × CP-22: rechaza un precio de tipo texto 0ms
+     × CP-22: rechaza un precio de tipo NaN 0ms
+     × CP-23: rechaza un nombre vacío o un producto sin id 3ms
+     × CP-24: rechaza un descuento que no es número 0ms
+     × CP-25: un producto rechazado no modifica el carrito 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-17: rechaza un precio negativo
+AssertionError: expected function to throw an error, but it didn't
+ ❯ tests/carrito.test.js:134:57
+    132|         const producto = { ...valido, precio: -0.01 };
+    133|
+    134|         expect(() => carrito.agregarProducto(producto)).toThrow(RangeE…
+       |                                                         ^
+    135|         expect(() => carrito.agregarProducto(producto)).toThrow(/preci…
+    136|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-19: rechaza agregar con cantidad 0
+ FAIL  tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-20: rechaza agregar con cantidad -1
+ FAIL  tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-21: rechaza agregar con cantidad 1.5
+AssertionError: expected function to throw an error, but it didn't
+ ❯ tests/carrito.test.js:151:57
+    149|         const producto = { ...valido, cantidad };
+    150|
+    151|         expect(() => carrito.agregarProducto(producto)).toThrow(RangeE…
+       |                                                         ^
+    152|         expect(() => carrito.agregarProducto(producto)).toThrow(/canti…
+    153|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-22: rechaza un precio de tipo texto
+ FAIL  tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-22: rechaza un precio de tipo NaN
+AssertionError: expected function to throw an error, but it didn't
+ ❯ tests/carrito.test.js:161:57
+    159|         const producto = { ...valido, precio };
+    160|
+    161|         expect(() => carrito.agregarProducto(producto)).toThrow(TypeEr…
+       |                                                         ^
+    162|         expect(() => carrito.agregarProducto(producto)).toThrow(/preci…
+    163|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-23: rechaza un nombre vacío o un producto sin id
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ tests/carrito.test.js:166:74
+    164|
+    165|     test("CP-23: rechaza un nombre vacío o un producto sin id", () => {
+    166|         expect(() => carrito.agregarProducto({ ...valido, nombre: "" }…
+       |                                                                          ^
+    167|         expect(() => carrito.agregarProducto({ ...valido, id: undefine…
+    168|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-24: rechaza un descuento que no es número
+AssertionError: expected function to throw an error, but it didn't
+ ❯ tests/carrito.test.js:171:54
+    169|
+    170|     test("CP-24: rechaza un descuento que no es número", () => {
+    171|         expect(() => carrito.aplicarDescuento("10")).toThrow(TypeError…
+       |                                                      ^
+    172|         expect(() => carrito.aplicarDescuento("10")).toThrow(/descuent…
+    173|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-25: un producto rechazado no modifica el carrito
+AssertionError: expected function to throw an error, but it didn't
+ ❯ tests/carrito.test.js:178:76
+    176|         carrito.agregarProducto(valido);
+    177|
+    178|         expect(() => carrito.agregarProducto({ ...valido, cantidad: -5…
+       |                                                                            ^
+    179|         expect(carrito.obtenerProductos()).toEqual([valido]);
+    180|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 17 passed (26)
+   Start at  11:02:51
+   Duration  449ms (transform 37ms, setup 0ms, import 70ms, tests 26ms, environment 0ms)
+
