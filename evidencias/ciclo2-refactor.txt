@@ -1,0 +1,24 @@
+
+> vvs-u3-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v4.1.12 C:/Users/Willian/Documents/Universidad/Sexto ciclo/programacion/vvs-u3-pruebasTDD
+
+ ✓ tests/carrito.test.js > RF-01: agregar productos > CP-01: agrega un producto con id, nombre, precio y cantidad 3ms
+ ✓ tests/carrito.test.js > RF-01: agregar productos > CP-04: agregar un ID repetido suma la cantidad (D-01) 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-02: un carrito vacío tiene subtotal 0 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-03: suma precio x cantidad de todos los productos 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-05: devuelve el subtotal con dos decimales (D-05) 1ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-06: aplica un descuento del 10 % al total 1ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-07: sin descuento, el total es igual al subtotal 0ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-08: límite inferior, descuento 0 % 0ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-09: límite superior, descuento 100 % deja el total en 0 0ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-10: rechaza un descuento menor que 0 1ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-11: rechaza un descuento mayor que 100 0ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed (11)
+   Start at  16:59:37
+   Duration  532ms (transform 39ms, setup 0ms, import 71ms, tests 11ms, environment 0ms)
+

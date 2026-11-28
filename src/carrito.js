@@ -4,6 +4,9 @@ function redondear(valor) {
     return Math.round((valor + Number.EPSILON) * 100) / 100;
 }
 
+const DESCUENTO_MINIMO = 0;
+const DESCUENTO_MAXIMO = 100;
+
 function importeLinea(producto) {
     return producto.precio * producto.cantidad;
 }
@@ -31,14 +34,17 @@ export class Carrito {
     }
 
     aplicarDescuento(porcentaje) {
-        if (porcentaje < 0 || porcentaje > 100) {
+
+        if (porcentaje < DESCUENTO_MINIMO || porcentaje > DESCUENTO_MAXIMO) {
             throw new RangeError("El descuento debe estar entre 0 y 100");
         }
         this.#descuento = porcentaje;
     }
 
     total() {
-        return redondear(this.subtotal() * (1 - this.#descuento / 100));
+        const subtotal = this.subtotal();
+        const importeDescuento = (subtotal * this.#descuento) / 100;
+        return redondear(subtotal - importeDescuento);
     }
 
     #buscarProducto(id) {
