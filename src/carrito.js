@@ -47,7 +47,30 @@ export class Carrito {
         return redondear(subtotal - importeDescuento);
     }
 
+    actualizarCantidad(id, cantidad) {
+        const producto = this.#obtenerExistente(id);
+        if (cantidad <= 0) {
+            throw new RangeError("La cantidad debe ser mayor que 0");
+        }
+        producto.cantidad = cantidad;
+    }
+
+    eliminarProducto(id) {
+        this.#obtenerExistente(id);
+        this.#productos = this.#productos.filter((p) => p.id !== id);
+    }
+
     #buscarProducto(id) {
         return this.#productos.find((p) => p.id === id);
+    }
+
+
+    // Devuelve el producto o lanza un error claro si no existe (RF-04, RF-05).
+    #obtenerExistente(id) {
+        const producto = this.#buscarProducto(id);
+        if (!producto) {
+            throw new Error(`El producto "${id}" no existe en el carrito`);
+        }
+        return producto;
     }
 }

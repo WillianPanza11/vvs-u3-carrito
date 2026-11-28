@@ -1,0 +1,29 @@
+
+> vvs-u3-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v4.1.12 C:/Users/Willian/Documents/Universidad/Sexto ciclo/programacion/vvs-u3-pruebasTDD
+
+ ✓ tests/carrito.test.js > RF-01: agregar productos > CP-01: agrega un producto con id, nombre, precio y cantidad 5ms
+ ✓ tests/carrito.test.js > RF-01: agregar productos > CP-04: agregar un ID repetido suma la cantidad (D-01) 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-02: un carrito vacío tiene subtotal 0 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-03: suma precio x cantidad de todos los productos 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-05: devuelve el subtotal con dos decimales (D-05) 0ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-06: aplica un descuento del 10 % al total 1ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-07: sin descuento, el total es igual al subtotal 0ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-08: límite inferior, descuento 0 % 0ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-09: límite superior, descuento 100 % deja el total en 0 0ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-10: rechaza un descuento menor que 0 2ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-11: rechaza un descuento mayor que 100 1ms
+ ✓ tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-12: actualiza la cantidad y recalcula el subtotal 0ms
+ ✓ tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-13: elimina un producto y conserva los demás 0ms
+ ✓ tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-14: eliminar el único producto deja el carrito vacío 0ms
+ ✓ tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-15: rechaza actualizar la cantidad a 0 (D-04) 0ms
+ ✓ tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-16: rechaza actualizar o eliminar un ID inexistente 0ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  10:35:34
+   Duration  446ms (transform 37ms, setup 0ms, import 66ms, tests 17ms, environment 0ms)
+
