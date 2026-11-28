@@ -1,0 +1,21 @@
+{
+    "name": "vvs-u3-carrito",
+    "version": "1.0.0",
+    "description": "Carrito de compras desarrollado con TDD, Vitest y GitHub Actions (VVS - Unidad 3)",
+    "main": "src/carrito.js",
+    "scripts": {
+        "test": "vitest run --reporter=verbose",
+        "coverage": "vitest run --coverage"
+    },
+    "keywords": [],
+    "author": "",
+    "license": "ISC",
+    "engines": {
+        "node": ">=20.19"
+    },
+    "devDependencies": {
+        "@vitest/coverage-v8": "^4.1.12",
+        "vitest": "^4.1.12"
+    },
+    "type": "module"
+}
