@@ -1,0 +1,22 @@
+
+> vvs-u3-carrito@1.0.0 coverage
+> vitest run --coverage
+
+
+ RUN  v4.1.12 C:/Users/Willian/Documents/Universidad/Sexto ciclo/programacion/vvs-u3-pruebasTDD
+      Coverage enabled with v8
+
+ ✓ tests/carrito.test.js (26 tests) 28ms
+
+ Test Files  1 passed (1)
+      Tests  26 passed (26)
+   Start at  11:27:34
+   Duration  550ms (transform 57ms, setup 0ms, import 103ms, tests 28ms, environment 0ms)
+
+ % Coverage report from v8
+------------|---------|----------|---------|---------|-------------------
+File        | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------|---------|----------|---------|---------|-------------------
+All files   |      96 |    95.23 |     100 |   95.74 |                   
+ carrito.js |      96 |    95.23 |     100 |   95.74 | 32,74             
+------------|---------|----------|---------|---------|-------------------

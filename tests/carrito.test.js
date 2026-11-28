@@ -172,6 +172,20 @@ describe("RF-05: rechazo de datos inválidos con errores claros", () => {
         expect(() => carrito.aplicarDescuento("10")).toThrow(/descuento/);
     });
 
+    test("CP-26: rechaza agregar una cantidad que no es número", () => {
+        const producto = { ...valido, cantidad: "2" };
+
+        expect(() => carrito.agregarProducto(producto)).toThrow(TypeError);
+        expect(() => carrito.agregarProducto(producto)).toThrow(/cantidad/);
+    });
+
+    test("CP-27: rechaza actualizar con una cantidad no numérica o decimal", () => {
+        carrito.agregarProducto(valido);
+
+        expect(() => carrito.actualizarCantidad("P1", "5")).toThrow(TypeError);
+        expect(() => carrito.actualizarCantidad("P1", 1.5)).toThrow(RangeError);
+    });
+
     test("CP-25: un producto rechazado no modifica el carrito", () => {
         carrito.agregarProducto(valido);
 

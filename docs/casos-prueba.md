@@ -41,7 +41,7 @@ Tipo: **N** = normal · **B** = borde · **I** = inválido.
 | CP-04 | RF-01 | N | Agregar P1 con cantidad 2 y otra vez P1 con cantidad 3 (D-01) | Una sola línea de P1 con cantidad 5 | 1 |
 | CP-05 | RF-02 | B | Agregar `precio: 0.1, cantidad: 3`; pedir subtotal (D-05) | `0.3` | 1 |
 | CP-06 | RF-03 | N | Subtotal 100, descuento 10 %; pedir total | `90` | 2 |
-| CP-07 | RF-02 | N | Subtotal 43,75, sin descuento; pedir total | `43.75` | 2 |
+| CP-07 | RF-02 | N | P1 (50 × 2) y P2 (4,25 × 3), sin descuento; pedir total | `112.75`, igual al subtotal | 2 |
 | CP-08 | RF-03 | B | Subtotal 100, descuento 0 % | Total `100` | 2 |
 | CP-09 | RF-03 | B | Subtotal 100, descuento 100 % | Total `0`, nunca negativo | 2 |
 | CP-10 | RF-03, RF-05 | I | Descuento −1 | `RangeError` con mensaje sobre el descuento | 2 |
