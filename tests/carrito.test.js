@@ -85,3 +85,41 @@ describe("RF-03: descuento y total", () => {
         expect(() => carrito.aplicarDescuento(100.01)).toThrow(/descuento/);
     });
 });
+
+describe("RF-04: actualizar cantidades y eliminar productos", () => {
+    beforeEach(() => {
+        carrito.agregarProducto({ id: "P1", nombre: "Mouse", precio: 15.5, cantidad: 2 });
+    });
+
+    test("CP-12: actualiza la cantidad y recalcula el subtotal", () => {
+        carrito.actualizarCantidad("P1", 5);
+
+        expect(carrito.obtenerProductos()[0].cantidad).toBe(5);
+        expect(carrito.subtotal()).toBe(77.5);
+    });
+
+    test("CP-13: elimina un producto y conserva los demás", () => {
+        carrito.agregarProducto({ id: "P2", nombre: "Cable", precio: 4.25, cantidad: 3 });
+
+        carrito.eliminarProducto("P1");
+
+        expect(carrito.obtenerProductos().map((p) => p.id)).toEqual(["P2"]);
+    });
+
+    test("CP-14: eliminar el único producto deja el carrito vacío", () => {
+        carrito.eliminarProducto("P1");
+
+        expect(carrito.obtenerProductos()).toEqual([]);
+        expect(carrito.subtotal()).toBe(0);
+    });
+
+    test("CP-15: rechaza actualizar la cantidad a 0 (D-04)", () => {
+        expect(() => carrito.actualizarCantidad("P1", 0)).toThrow(RangeError);
+        expect(() => carrito.actualizarCantidad("P1", 0)).toThrow(/cantidad/);
+    });
+
+    test("CP-16: rechaza actualizar o eliminar un ID inexistente", () => {
+        expect(() => carrito.actualizarCantidad("X9", 1)).toThrow(/no existe/);
+        expect(() => carrito.eliminarProducto("X9")).toThrow(/no existe/);
+    });
+});
