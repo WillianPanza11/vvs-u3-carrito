@@ -11,29 +11,58 @@ function importeLinea(producto) {
     return producto.precio * producto.cantidad;
 }
 
+// ---------- Validaciones (RF-05) ----------
+// TypeError: el dato no tiene el tipo correcto.
+// RangeError: el tipo es correcto, pero el valor está fuera de lo permitido.
+
+function validarTexto(valor, campo) {
+    if (typeof valor !== "string" || valor.trim() === "") {
+        throw new TypeError(`El ${campo} del producto debe ser un texto no vacío`);
+    }
+}
+
+function validarNumero(valor, campo) {
+    if (typeof valor !== "number" || !Number.isFinite(valor)) {
+        throw new TypeError(`${campo} debe ser un número finito`);
+    }
+}
+
+function validarPrecio(precio) {
+    validarNumero(precio, "El precio");
+    if (precio < 0) {
+        throw new RangeError("El precio no puede ser negativo");
+    }
+}
+
+function validarCantidad(cantidad) {
+    validarNumero(cantidad, "La cantidad");
+    if (!Number.isInteger(cantidad) || cantidad <= 0) {
+        throw new RangeError("La cantidad debe ser un entero mayor que 0");
+    }
+}
+
+function validarDescuento(porcentaje) {
+    validarNumero(porcentaje, "El descuento");
+    if (porcentaje < DESCUENTO_MINIMO || porcentaje > DESCUENTO_MAXIMO) {
+        throw new RangeError("El descuento debe estar entre 0 y 100");
+    }
+}
+
+function validarProducto({ id, nombre, precio, cantidad }) {
+    validarTexto(id, "id");
+    validarTexto(nombre, "nombre");
+    validarPrecio(precio);
+    validarCantidad(cantidad);
+}
+
+// ---------- Carrito ----------
+
 export class Carrito {
     #productos = [];
     #descuento = 0;
 
     agregarProducto(producto) {
-        if (typeof producto.id !== "string" || producto.id.trim() === "") {
-            throw new TypeError("El id del producto debe ser un texto no vacío");
-        }
-        if (typeof producto.nombre !== "string" || producto.nombre.trim() === "") {
-            throw new TypeError("El nombre del producto debe ser un texto no vacío");
-        }
-        if (typeof producto.precio !== "number" || !Number.isFinite(producto.precio)) {
-            throw new TypeError("El precio debe ser un número finito");
-        }
-        if (producto.precio < 0) {
-            throw new RangeError("El precio no puede ser negativo");
-        }
-        if (typeof producto.cantidad !== "number" || !Number.isFinite(producto.cantidad)) {
-            throw new TypeError("La cantidad debe ser un número finito");
-        }
-        if (!Number.isInteger(producto.cantidad) || producto.cantidad <= 0) {
-            throw new RangeError("La cantidad debe ser un entero mayor que 0");
-        }
+        validarProducto(producto);
 
         const existente = this.#buscarProducto(producto.id);
         if (existente) {
@@ -53,12 +82,7 @@ export class Carrito {
     }
 
     aplicarDescuento(porcentaje) {
-        if (typeof porcentaje !== "number" || !Number.isFinite(porcentaje)) {
-            throw new TypeError("El descuento debe ser un número finito");
-        }
-        if (porcentaje < DESCUENTO_MINIMO || porcentaje > DESCUENTO_MAXIMO) {
-            throw new RangeError("El descuento debe estar entre 0 y 100");
-        }
+        validarDescuento(porcentaje);
         this.#descuento = porcentaje;
     }
 
@@ -70,12 +94,7 @@ export class Carrito {
 
     actualizarCantidad(id, cantidad) {
         const producto = this.#obtenerExistente(id);
-        if (typeof cantidad !== "number" || !Number.isFinite(cantidad)) {
-            throw new TypeError("La cantidad debe ser un número finito");
-        }
-        if (!Number.isInteger(cantidad) || cantidad <= 0) {
-            throw new RangeError("La cantidad debe ser un entero mayor que 0");
-        }
+        validarCantidad(cantidad);
         producto.cantidad = cantidad;
     }
 

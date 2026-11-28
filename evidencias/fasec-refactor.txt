@@ -1,0 +1,41 @@
+
+> vvs-u3-carrito@1.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v4.1.12 C:/Users/Willian/Documents/Universidad/Sexto ciclo/programacion/vvs-u3-pruebasTDD
+
+ ✓ tests/carrito.test.js > RF-01: agregar productos > CP-01: agrega un producto con id, nombre, precio y cantidad 5ms
+ ✓ tests/carrito.test.js > RF-01: agregar productos > CP-04: agregar un ID repetido suma la cantidad (D-01) 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-02: un carrito vacío tiene subtotal 0 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-03: suma precio x cantidad de todos los productos 1ms
+ ✓ tests/carrito.test.js > RF-02: subtotal > CP-05: devuelve el subtotal con dos decimales (D-05) 0ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-06: aplica un descuento del 10 % al total 1ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-07: sin descuento, el total es igual al subtotal 0ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-08: límite inferior, descuento 0 % 0ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-09: límite superior, descuento 100 % deja el total en 0 1ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-10: rechaza un descuento menor que 0 2ms
+ ✓ tests/carrito.test.js > RF-03: descuento y total > CP-11: rechaza un descuento mayor que 100 1ms
+ ✓ tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-12: actualiza la cantidad y recalcula el subtotal 0ms
+ ✓ tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-13: elimina un producto y conserva los demás 1ms
+ ✓ tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-14: eliminar el único producto deja el carrito vacío 0ms
+ ✓ tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-15: rechaza actualizar la cantidad a 0 (D-04) 1ms
+ ✓ tests/carrito.test.js > RF-04: actualizar cantidades y eliminar productos > CP-16: rechaza actualizar o eliminar un ID inexistente 1ms
+ ✓ tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-17: rechaza un precio negativo 1ms
+ ✓ tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-18: acepta un precio igual a 0 (D-03) 0ms
+ ✓ tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-19: rechaza agregar con cantidad 0 0ms
+ ✓ tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-20: rechaza agregar con cantidad -1 0ms
+ ✓ tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-21: rechaza agregar con cantidad 1.5 0ms
+ ✓ tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-22: rechaza un precio de tipo texto 0ms
+ ✓ tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-22: rechaza un precio de tipo NaN 0ms
+ ✓ tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-23: rechaza un nombre vacío o un producto sin id 0ms
+ ✓ tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-24: rechaza un descuento que no es número 0ms
+ ✓ tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-26: rechaza agregar una cantidad que no es número 0ms
+ ✓ tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-27: rechaza actualizar con una cantidad no numérica o decimal 0ms
+ ✓ tests/carrito.test.js > RF-05: rechazo de datos inválidos con errores claros > CP-25: un producto rechazado no modifica el carrito 0ms
+
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  15:49:23
+   Duration  395ms (transform 48ms, setup 0ms, import 78ms, tests 25ms, environment 0ms)
+
